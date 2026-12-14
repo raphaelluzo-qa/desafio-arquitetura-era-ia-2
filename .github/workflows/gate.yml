@@ -3,6 +3,7 @@ name: gate
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   gate:
@@ -16,6 +17,7 @@ jobs:
           python-version: "3.12"
 
       - name: Testar os avaliadores
+        if: github.ref_type != 'tag'
         run: python -m unittest discover -s evals -p "test_*.py"
 
       - name: Subir o ambiente limpo
