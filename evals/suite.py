@@ -90,9 +90,8 @@ def answer_calls() -> list[dict]:
     return [c for c in calls if c.get("task") == "answer"]
 
 
-def last_answer_call_id() -> int:
-    calls = answer_calls()
-    return max((c["id"] for c in calls), default=0)
+def answer_call_ids() -> set[str]:
+    return {str(call["id"]) for call in answer_calls()}
 
 
 # ---------------------------------------------------------------- passos
@@ -111,7 +110,7 @@ def front_matter(text: str, fallback: str) -> tuple[str, str]:
 
 
 def step_ask(step: dict, ctx: dict) -> None:
-    before = last_answer_call_id() if step.get("expect", {}).get("no_new_answer_call") else None
+    before = answer_call_ids() if step.get("expect", {}).get("no_new_answer_call") else None
     status, body = http("POST", f"{EDGE}/ask", {"question": step["question"]}, bearer(step["token"]))
     if status != 200 or not isinstance(body, dict):
         raise EvaluatorError(f"/ask com {step['token']} respondeu {status}: {body}")
@@ -139,7 +138,7 @@ def step_ask(step: dict, ctx: dict) -> None:
     if "origin_in" in expect and origin not in expect["origin_in"]:
         raise Failed(f"{where}: origin {origin}, esperado um de {expect['origin_in']}")
     if before is not None:
-        new = [c for c in answer_calls() if c["id"] > before]
+        new = [c for c in answer_calls() if str(c["id"]) not in before]
         if new:
             raise Failed(f"{where}: {len(new)} chamada(s) answer nova(s) no provider; esperado servir do cache")
 
@@ -188,10 +187,10 @@ def step_provider_reset(step: dict, ctx: dict) -> None:
 
 
 def step_provider_cached_tokens(step: dict, ctx: dict) -> None:
-    calls = sorted(answer_calls(), key=lambda c: c["id"])
+    calls = answer_calls()
     if len(calls) < 2:
         raise Failed(f"esperadas 2 chamadas answer no provider, encontradas {len(calls)}")
-    last = calls[-1]
+    last = calls[0]
     ctx["log"].append({"last_answer_call": last})
     if (last.get("cached_tokens") or 0) < step["min"]:
         raise Failed(f"a última chamada answer leu {last.get('cached_tokens')} tokens do cache do provider "
