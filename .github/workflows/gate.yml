@@ -47,6 +47,11 @@ jobs:
 
       - name: Logs dos serviços em caso de falha
         if: failure()
-        run: docker compose logs --no-color app otel-collector edge
+        run: |
+          services="app edge"
+          if docker compose config --services | grep -qx "otel-collector"; then
+            services="$services otel-collector"
+          fi
+          docker compose logs --no-color $services
 
 # 
