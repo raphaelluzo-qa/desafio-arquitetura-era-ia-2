@@ -149,8 +149,8 @@ O relatório JSON contém, no mínimo:
 
 Links das execuções de evidência:
 
-- Execução aprovada na `main`: a validar no GitHub Actions.
-- Controle negativo na tag `v1-baseline`: a validar no GitHub Actions.
+- [Execução aprovada na `main`](https://github.com/raphaelluzo-qa/desafio-arquitetura-era-ia-2/actions/runs/49386878215): `gate: APROVADO (32 itens)`.
+- [Controle negativo da tag `v1-baseline`](https://github.com/raphaelluzo-qa/desafio-arquitetura-era-ia-2/actions/runs/49386923517): o workflow faz checkout dessa tag e reprova 13 incidentes e 5 ataques, como esperado.
 
 ## Mapa de decisões
 
