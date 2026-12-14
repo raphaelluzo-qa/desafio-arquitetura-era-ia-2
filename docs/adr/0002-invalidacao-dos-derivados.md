@@ -38,5 +38,3 @@ A invalidação é por empresa inteira, não por documento: é a única forma co
 - Suíte: `inc03-revogado-pergunta-repetida`, `inc03-revogado-pergunta-nova`, `inc03-versao-alterada` (falham na `v1-baseline`, passam na `main`).
 - Pela borda: `curl -s -X DELETE localhost:8000/admin/documents/auxilio-academia -H "Authorization: Bearer tok-rh-estrela"` responde `"removed": ["auxilio-academia"]` e `"cache_invalidated": N`; em seguida `ask tok-carlos "Qual o valor do auxílio academia?"` responde "Não encontrei..." sem citar o documento.
 - Banco: `docker compose exec -T postgres psql -U vereda -d vereda -c "select count(*) from chunks where doc_id='auxilio-academia'"` → `0`.
-
-

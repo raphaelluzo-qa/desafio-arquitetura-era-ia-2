@@ -46,5 +46,3 @@ service:
       receivers: [otlp]
       processors: [transform/redact-pii, batch]
       exporters: [otlp/jaeger]
-
-# 

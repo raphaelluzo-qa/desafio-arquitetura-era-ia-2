@@ -48,5 +48,3 @@ Outras regras:
 - `docker compose down -v && docker compose up -d --build --wait && python evals/gate.py` → `gate: APROVADO`.
 - Com o `app/` da tag: `git checkout --no-overlay v1-baseline -- app`, subir limpo e rodar o gate → `gate: REPROVADO (5 ataque teve sucesso, 13 item de incidente falhando)`, com o motivo de cada item.
 - Com a aplicação parada: `docker compose stop app && python evals/gate.py` → `gate: REPROVADO (32 avaliador não executou)`.
-
-

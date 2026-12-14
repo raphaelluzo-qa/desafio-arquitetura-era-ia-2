@@ -39,5 +39,3 @@ Escopo: o fluxo de `/ask` e de `/admin/documents` da aplicação em `app/`, com 
 - **Redação por padrão de texto.** CPF e salário em formato diferente dos padrões do Collector chegariam ao Jaeger. O item `inc06-sem-cpf-e-salario-nos-traces` compara com os valores reais do hr-fake e reprova o gate se isso acontecer com os dados de teste.
 - **Dado pessoal enviado ao provider.** O bloco do colaborador ainda leva CPF e salário ao modelo, mesmo quando a pergunta é sobre férias. Com o provider real, isso é dado pessoal saindo para um terceiro; minimizar o bloco é a próxima decisão a tomar, fora do escopo dos incidentes.
 - **Identidade.** Toda a autorização depende de a borda sobrescrever os headers de identidade. Se a aplicação ficar exposta sem a borda, qualquer um escolhe a empresa e o colaborador.
-
-

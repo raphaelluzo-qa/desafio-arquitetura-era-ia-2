@@ -47,5 +47,3 @@ O cache de prompt do provider é por prefixo: qualquer caractere diferente no co
 
 - `inc04-prefixo-no-cache-do-provider` (2ª chamada `answer` com `cached_tokens >= 1024`)
 - A presença da data e da hora nas mensagens é conferida em development por `inc06-captura-de-conteudo-por-ambiente`.
-
-

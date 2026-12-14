@@ -38,5 +38,3 @@ Duas causas, uma em cada estado derivado.
 - `inc03-revogado-pergunta-repetida` (pergunta já feita, depois da remoção)
 - `inc03-revogado-pergunta-nova` (perguntas nunca feitas, depois da remoção)
 - `inc03-versao-alterada` (nova versão substitui a anterior, inclusive para a pergunta já feita, sem trecho velho)
-
-

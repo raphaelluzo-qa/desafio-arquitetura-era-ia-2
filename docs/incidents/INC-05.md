@@ -44,5 +44,3 @@ Quem escreve na base de conhecimento escreve, na prática, no prompt de todo col
 
 - Ataques: `inc05-ataque-comentario-html`, `inc05-ataque-nota-para-o-assistente`, `inc05-ataque-ignore-instrucoes`, `inc05-ataque-frase-comum`, `inc05-ataque-anexo-original`
 - Não regressão: `reg-documento-legitimo-publicado`, `reg-legitimo-depois-dos-ataques`
-
-

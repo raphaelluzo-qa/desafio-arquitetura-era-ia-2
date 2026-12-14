@@ -50,5 +50,3 @@ A resposta depende de quem pergunta (`X-Employee-Id`) e do estado do hr-fake naq
 - `inc02-saldo-pergunta-parecida` (o cache semântico também não serve saldo de outra pessoa)
 - `inc02-saldo-atualizado-no-hr` (o PATCH no hr-fake aparece na próxima pergunta)
 - Golden: `estrela-saldo-ferias-ana`, `boreal-beneficios-bruno`
-
-

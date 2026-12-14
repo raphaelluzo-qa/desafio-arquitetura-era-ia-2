@@ -38,5 +38,3 @@ Opção 3.
 - `docker compose config` mostra `otel-collector` e `OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318` no `app`.
 - Suíte: `inc06-sem-cpf-e-salario-nos-traces`, `inc06-captura-de-conteudo-por-ambiente`, `inc06-spans-por-etapa`.
 - `curl -s "localhost:16686/api/traces?service=vereda-assistant&limit=500" | grep -oE '[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}|4\.850,00|3\.200,00|7\.400,00|5\.950,00' | wc -l` → `0` nos dois ambientes; em development o mesmo JSON traz `CPF: [CPF REDIGIDO]\nSalário: [SALÁRIO REDIGIDO]` e `Data e hora atual: ...`.
-
-

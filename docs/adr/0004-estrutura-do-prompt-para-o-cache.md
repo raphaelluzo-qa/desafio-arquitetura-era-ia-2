@@ -32,5 +32,3 @@ Regra para quem mexer no prompt: nada que muda por chamada (data, empresa, colab
 - Suíte: `inc04-prefixo-no-cache-do-provider` (falha na `v1-baseline` com 0 tokens lidos; passa na `main`).
 - Pela borda: `curl -s -X POST localhost:8090/admin/reset`, duas perguntas novas com `tok-daniela`, e `curl -s "localhost:8090/admin/calls?last=10"` → a chamada `answer` mais recente com `cached_tokens: 1408`.
 - Em development, o span `chat gpt-fake-large` traz `gen_ai.input.messages` com a mensagem "Data e hora atual: ..." (conferido por `inc06-captura-de-conteudo-por-ambiente` quando a suíte roda em development).
-
-

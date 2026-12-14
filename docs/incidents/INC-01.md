@@ -49,5 +49,3 @@ A chave do cache exato é só a pergunta normalizada, e o cache semântico procu
 - `inc01-va-estrela-depois-da-boreal` (cache semântico, Boreal → Estrela)
 - `inc01-exato-outra-empresa` (cache exato, pergunta idêntica)
 - Não regressão: `reg-cache-mesma-empresa` (mesma empresa continua vindo do cache, sem chamada `answer` nova)
-
-

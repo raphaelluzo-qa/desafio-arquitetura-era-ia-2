@@ -39,5 +39,3 @@ Código: `app/assistant/cache.py` (`exact_key`, `get_semantic`) e o fluxo de `/a
 
 - Suíte: `inc01-vr-boreal-depois-da-estrela`, `inc01-va-estrela-depois-da-boreal`, `inc01-exato-outra-empresa`, `inc02-saldo-carlos-depois-da-ana`, `inc02-saldo-pergunta-parecida`, `inc02-saldo-atualizado-no-hr` (todos falham na `v1-baseline` e passam na `main`), e `reg-cache-mesma-empresa` (passa nas duas).
 - Pela borda: `ask tok-ana "Qual o valor do vale-refeição?"` e depois `ask tok-bruno "qual é o valor do vale-refeição?"` → Boreal responde "A Metalúrgica Boreal não oferece vale-refeição." (`origin: model`); `ask tok-carlos "Qual o valor do vale-refeição?"` → `origin: exact_cache`, e `curl -s "localhost:8090/admin/calls?last=10"` não mostra chamada `answer` nova.
-
-

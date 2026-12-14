@@ -35,5 +35,3 @@ curl -s "localhost:16686/api/traces?service=vereda-assistant&limit=500" \
 - `inc06-sem-cpf-e-salario-nos-traces`
 - `inc06-captura-de-conteudo-por-ambiente`
 - `inc06-spans-por-etapa`
-
-
