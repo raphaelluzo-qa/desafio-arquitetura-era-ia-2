@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      target_ref:
+        description: Ref que será validada
+        required: false
+        default: main
 
 jobs:
   gate:
@@ -11,13 +16,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_ref || github.ref }}
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Testar os avaliadores
-        if: github.ref_type != 'tag'
+        if: inputs.target_ref != 'v1-baseline'
         run: python -m unittest discover -s evals -p "test_*.py"
 
       - name: Subir o ambiente limpo
